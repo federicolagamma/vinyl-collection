@@ -3,7 +3,7 @@
  * with the same shapes, from the sample catalogue, without any network call.
  */
 import { ApiError, type ArtistInfo, type ArtistRelease, type Master, type Params, type Release, type SearchResult, type Version, type VersionsResponse } from '../lib/discogs'
-import { ARTISTS, MASTERS, coverFor, getDemoArtist, getDemoMaster, getDemoPressing, portraitFor, type DemoMaster, type DemoPressing } from './catalogue'
+import { ARTISTS, MASTERS, getDemoArtist, getDemoMaster, getDemoPressing, portraitFor, sleeveFor, type DemoMaster, type DemoPressing } from './catalogue'
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -25,7 +25,7 @@ function matches(query: string, text: string) {
 }
 
 const artistName = (m: DemoMaster) => getDemoArtist(m.artistId)!.name
-const cover = (m: DemoMaster) => coverFor(m.title, artistName(m))
+const cover = (m: DemoMaster) => sleeveFor(m, artistName(m))
 
 /** Format list as search returns it: ["Vinyl", "LP", "Album", ...]. */
 function formatList(m: DemoMaster) {

@@ -50,11 +50,12 @@ export type Params = Record<string, string | number | undefined>
 
 type Get = <T>(path: string, params?: Params, opts?: { ttl?: number; background?: boolean }) => Promise<T>
 
-/** Demo build: answers come from the sample catalogue in src/demo, never from the network. */
-const demoGet: Get = async (path, params = {}) => (await import('../demo/api')).demoGet(path, params)
-
-/** Every Discogs request goes through here. In the demo build the network code is left out entirely. */
-export const get: Get = __DEMO__ ? demoGet : liveGet
+/**
+ * Every Discogs request goes through here. In the demo build the network code is left out entirely and
+ * answers come from the sample catalogue in src/demo; in the real build the demo (and its cover art) is
+ * left out, which is why the import sits inside the __DEMO__ branch.
+ */
+export const get: Get = __DEMO__ ? async (path, params = {}) => (await import('../demo/api')).demoGet(path, params) : liveGet
 
 async function liveGet<T>(path: string, params: Params = {}, opts: { ttl?: number; background?: boolean } = {}): Promise<T> {
   const qs = new URLSearchParams()

@@ -1,7 +1,9 @@
 /*
  * Sample catalogue for the demo build. Artists, titles, years and labels are
  * real; every id, catalogue number, community count and price is made up.
- * Covers are generated SVGs (colour + initials): no image is downloaded.
+ * Cover art ships with the demo (src/demo/covers/<masterId>.jpg, from the
+ * Cover Art Archive), so nothing is downloaded at run time; a title without
+ * one falls back to a generated sleeve.
  */
 import { hashHue, initials } from '../lib/format'
 import type { Kind } from '../lib/db'
@@ -43,92 +45,98 @@ export interface DemoMaster {
 const A = (id: number, name: string, genre: string, style: string, country: string): DemoArtist => ({ id, name, genre, style, country })
 
 export const ARTISTS: DemoArtist[] = [
-  A(1001, 'Pink Floyd', 'Rock', 'Prog Rock', 'UK'),
-  A(1002, 'Radiohead', 'Electronic', 'Alternative Rock', 'UK'),
-  A(1003, 'Fleetwood Mac', 'Rock', 'Soft Rock', 'US'),
-  A(1004, 'Miles Davis', 'Jazz', 'Modal', 'US'),
-  A(1005, 'Daft Punk', 'Electronic', 'French House', 'France'),
-  A(1006, 'Kendrick Lamar', 'Hip Hop', 'Conscious', 'US'),
-  A(1007, 'Amy Winehouse', 'Funk / Soul', 'Soul', 'UK'),
-  A(1008, 'The Beatles', 'Rock', 'Pop Rock', 'UK'),
-  A(1009, 'David Bowie', 'Rock', 'Glam', 'UK'),
-  A(1010, 'Arctic Monkeys', 'Rock', 'Indie Rock', 'UK'),
+  A(1001, 'Kendrick Lamar', 'Hip Hop', 'Conscious', 'US'),
+  A(1002, 'Nas', 'Hip Hop', 'Boom Bap', 'US'),
+  A(1003, 'The Notorious B.I.G.', 'Hip Hop', 'Hardcore Hip-Hop', 'US'),
+  A(1004, 'A Tribe Called Quest', 'Hip Hop', 'Jazzy Hip-Hop', 'US'),
+  A(1005, 'Wu-Tang Clan', 'Hip Hop', 'Hardcore Hip-Hop', 'US'),
+  A(1006, 'OutKast', 'Hip Hop', 'Conscious', 'US'),
+  A(1007, 'MF DOOM', 'Hip Hop', 'Abstract', 'US'),
+  A(1008, 'Tyler, The Creator', 'Hip Hop', 'Abstract', 'US'),
+  A(1009, 'Mac Miller', 'Hip Hop', 'Conscious', 'US'),
+  A(1010, 'J Dilla', 'Hip Hop', 'Instrumental', 'US'),
   A(1011, 'Lauryn Hill', 'Hip Hop', 'Neo Soul', 'US'),
-  A(1012, 'Nirvana', 'Rock', 'Grunge', 'US'),
-  A(1013, 'Joni Mitchell', 'Folk, World, & Country', 'Folk Rock', 'US'),
-  A(1014, 'Massive Attack', 'Electronic', 'Trip Hop', 'UK'),
-  A(1015, 'Tame Impala', 'Rock', 'Psychedelic Rock', 'Australia'),
-  A(1016, 'Marvin Gaye', 'Funk / Soul', 'Soul', 'US'),
-  A(1017, 'Portishead', 'Electronic', 'Trip Hop', 'UK'),
-  A(1018, 'Lucio Battisti', 'Pop', 'Prog Rock', 'Italy'),
-  A(1019, 'Björk', 'Electronic', 'Art Pop', 'UK'),
+  A(1012, 'Marracash', 'Hip Hop', 'Conscious', 'Italy'),
+  A(1013, 'Guè', 'Hip Hop', 'Gangsta', 'Italy'),
+  A(1014, 'Club Dogo', 'Hip Hop', 'Hardcore Hip-Hop', 'Italy'),
+  A(1015, 'Fabri Fibra', 'Hip Hop', 'Hardcore Hip-Hop', 'Italy'),
+  A(1016, 'Salmo', 'Hip Hop', 'Hardcore Hip-Hop', 'Italy'),
+  A(1017, 'Sfera Ebbasta', 'Hip Hop', 'Trap', 'Italy'),
+  A(1018, 'Lazza', 'Hip Hop', 'Trap', 'Italy'),
+  A(1019, 'Sangue Misto', 'Hip Hop', 'Boom Bap', 'Italy'),
+  A(1020, 'Noyz Narcos', 'Hip Hop', 'Horrorcore', 'Italy'),
+  A(1021, 'Night Skinny', 'Hip Hop', 'Trap', 'Italy'),
+  A(1022, 'Geolier', 'Hip Hop', 'Trap', 'Italy'),
 ]
 
 /* Titles: [masterId, artistId, title, year, kind, original label, popularity 1–5] */
 type Row = [number, number, string, number, Kind, string, number]
 const ROWS: Row[] = [
-  [2001, 1001, 'Meddle', 1971, 'album', 'Harvest', 3],
-  [2002, 1001, 'The Dark Side Of The Moon', 1973, 'album', 'Harvest', 5],
-  [2003, 1001, 'Wish You Were Here', 1975, 'album', 'Harvest', 5],
-  [2004, 1001, 'Animals', 1977, 'album', 'Harvest', 4],
-  [2005, 1001, 'The Wall', 1979, 'album', 'Harvest', 5],
-  [2011, 1002, 'My Iron Lung', 1994, 'ep', 'Parlophone', 2],
-  [2012, 1002, 'The Bends', 1995, 'album', 'Parlophone', 4],
-  [2013, 1002, 'OK Computer', 1997, 'album', 'Parlophone', 5],
-  [2014, 1002, 'Kid A', 2000, 'album', 'Parlophone', 4],
-  [2015, 1002, 'In Rainbows', 2007, 'album', 'XL Recordings', 4],
-  [2021, 1003, 'Rumours', 1977, 'album', 'Warner Bros. Records', 5],
-  [2022, 1003, 'Tusk', 1979, 'album', 'Warner Bros. Records', 3],
-  [2031, 1004, 'Kind Of Blue', 1959, 'album', 'Columbia', 5],
-  [2032, 1004, 'Bitches Brew', 1970, 'album', 'Columbia', 4],
-  [2041, 1005, 'Homework', 1997, 'album', 'Virgin', 4],
-  [2042, 1005, 'Discovery', 2001, 'album', 'Virgin', 5],
-  [2043, 1005, 'Random Access Memories', 2013, 'album', 'Columbia', 5],
-  [2051, 1006, 'Good Kid, M.A.A.d City', 2012, 'album', 'Aftermath Entertainment', 4],
-  [2052, 1006, 'To Pimp A Butterfly', 2015, 'album', 'Aftermath Entertainment', 5],
-  [2053, 1006, 'DAMN.', 2017, 'album', 'Aftermath Entertainment', 4],
-  [2061, 1007, 'Frank', 2003, 'album', 'Island Records', 3],
-  [2062, 1007, 'Back To Black', 2006, 'album', 'Island Records', 5],
-  [2071, 1008, 'Revolver', 1966, 'album', 'Parlophone', 5],
-  [2072, 1008, "Sgt. Pepper's Lonely Hearts Club Band", 1967, 'album', 'Parlophone', 5],
-  [2073, 1008, 'Abbey Road', 1969, 'album', 'Apple Records', 5],
-  [2081, 1009, 'The Rise And Fall Of Ziggy Stardust And The Spiders From Mars', 1972, 'album', 'RCA Victor', 5],
-  [2082, 1009, 'Low', 1977, 'album', 'RCA Victor', 3],
-  [2083, 1009, 'Blackstar', 2016, 'album', 'ISO Records', 4],
-  [2091, 1010, "Whatever People Say I Am, That's What I'm Not", 2006, 'album', 'Domino', 3],
-  [2092, 1010, 'AM', 2013, 'album', 'Domino', 5],
+  [2001, 1001, 'Section.80', 2011, 'album', 'Top Dawg Entertainment', 3],
+  [2002, 1001, 'Good Kid, M.A.A.d City', 2012, 'album', 'Aftermath Entertainment', 5],
+  [2003, 1001, 'To Pimp A Butterfly', 2015, 'album', 'Aftermath Entertainment', 5],
+  [2004, 1001, 'DAMN.', 2017, 'album', 'Aftermath Entertainment', 4],
+  [2005, 1001, 'GNX', 2024, 'album', 'Interscope Records', 4],
+  [2011, 1002, 'Illmatic', 1994, 'album', 'Columbia', 5],
+  [2012, 1002, 'It Was Written', 1996, 'album', 'Columbia', 3],
+  [2013, 1002, 'Stillmatic', 2001, 'album', 'Columbia', 3],
+  [2021, 1003, 'Ready To Die', 1994, 'album', 'Bad Boy Entertainment', 5],
+  [2022, 1003, 'Life After Death', 1997, 'album', 'Bad Boy Entertainment', 4],
+  [2031, 1004, 'The Low End Theory', 1991, 'album', 'Jive', 4],
+  [2032, 1004, 'Midnight Marauders', 1993, 'album', 'Jive', 4],
+  [2041, 1005, 'Enter The Wu-Tang (36 Chambers)', 1993, 'album', 'Loud Records', 5],
+  [2051, 1006, 'ATLiens', 1996, 'album', 'LaFace Records', 3],
+  [2052, 1006, 'Aquemini', 1998, 'album', 'LaFace Records', 4],
+  [2053, 1006, 'Stankonia', 2000, 'album', 'LaFace Records', 4],
+  [2061, 1007, 'Operation: Doomsday', 1999, 'album', "Fondle 'Em", 3],
+  [2062, 1007, 'MM..FOOD', 2004, 'album', 'Rhymesayers Entertainment', 4],
+  [2071, 1008, 'Flower Boy', 2017, 'album', 'Columbia', 4],
+  [2072, 1008, 'IGOR', 2019, 'album', 'Columbia', 5],
+  [2073, 1008, 'Call Me If You Get Lost', 2021, 'album', 'Columbia', 4],
+  [2081, 1009, 'Swimming', 2018, 'album', 'Warner Bros. Records', 4],
+  [2082, 1009, 'Circles', 2020, 'album', 'Warner Records', 4],
+  [2091, 1010, 'Donuts', 2006, 'album', 'Stones Throw Records', 4],
   [2101, 1011, 'The Miseducation Of Lauryn Hill', 1998, 'album', 'Ruffhouse Records', 5],
-  [2111, 1012, 'Nevermind', 1991, 'album', 'DGC', 5],
-  [2112, 1012, 'Hormoaning', 1992, 'ep', 'DGC', 1],
-  [2113, 1012, 'In Utero', 1993, 'album', 'DGC', 4],
-  [2114, 1012, 'MTV Unplugged In New York', 1994, 'album', 'DGC', 4],
-  [2121, 1013, 'Blue', 1971, 'album', 'Reprise Records', 4],
-  [2122, 1013, 'Court And Spark', 1974, 'album', 'Asylum Records', 3],
-  [2131, 1014, 'Blue Lines', 1991, 'album', 'Wild Bunch Records', 4],
-  [2132, 1014, 'Mezzanine', 1998, 'album', 'Virgin', 4],
-  [2141, 1015, 'Lonerism', 2012, 'album', 'Modular Recordings', 3],
-  [2142, 1015, 'Currents', 2015, 'album', 'Interscope Records', 4],
-  [2151, 1016, "What's Going On", 1971, 'album', 'Tamla', 5],
-  [2161, 1017, 'Dummy', 1994, 'album', 'Go! Beat', 4],
-  [2171, 1018, 'Il Mio Canto Libero', 1972, 'album', 'Numero Uno', 3],
-  [2172, 1018, 'Anima Latina', 1974, 'album', 'Numero Uno', 3],
-  [2181, 1019, 'Post', 1995, 'album', 'One Little Indian', 3],
-  [2182, 1019, 'Homogenic', 1997, 'album', 'One Little Indian', 3],
+  [2111, 1012, 'Marracash', 2008, 'album', 'Universal', 2],
+  [2112, 1012, 'King Del Rap', 2011, 'album', 'Universal', 2],
+  [2113, 1012, 'Persona', 2019, 'album', 'Island Records', 3],
+  [2114, 1012, 'Noi, Loro, Gli Altri', 2021, 'album', 'Island Records', 3],
+  [2115, 1012, 'È Finita La Pace', 2024, 'album', 'Island Records', 3],
+  [2121, 1013, "Il Ragazzo D'Oro", 2011, 'album', 'Universal', 2],
+  [2122, 1013, 'Vero', 2015, 'album', 'Def Jam Recordings', 2],
+  [2123, 1013, 'Madreperla', 2023, 'album', 'Island Records', 3],
+  [2131, 1014, 'Mi Fist', 2003, 'album', 'Vibrarecords', 2],
+  [2132, 1014, 'Penna Capitale', 2006, 'album', 'Vibrarecords', 2],
+  [2133, 1014, 'Club Dogo', 2024, 'album', 'Island Records', 2],
+  [2141, 1015, 'Mr. Simpatia', 2004, 'album', 'Vibrarecords', 2],
+  [2142, 1015, 'Tradimento', 2006, 'album', 'Universal', 2],
+  [2151, 1016, 'Hellvisback', 2016, 'album', 'Sony Music', 2],
+  [2152, 1016, 'Playlist', 2018, 'album', 'Epic', 3],
+  [2161, 1017, 'Sfera Ebbasta', 2016, 'album', 'Def Jam Recordings', 2],
+  [2162, 1017, 'Rockstar', 2018, 'album', 'Def Jam Recordings', 3],
+  [2171, 1018, 'Re Mida', 2019, 'album', 'Island Records', 2],
+  [2172, 1018, 'Sirio', 2022, 'album', 'Island Records', 3],
+  [2181, 1019, 'SxM', 1994, 'album', 'Crime Squad', 2],
+  [2191, 1020, 'Enemy', 2018, 'album', 'Universal', 2],
+  [2201, 1021, 'Mattoni', 2019, 'album', 'Island Records', 2],
+  [2211, 1022, 'Il Coraggio Dei Bambini', 2023, 'album', 'Columbia', 3],
 ]
 
 const REISSUE_LABEL: Record<string, string> = {
-  Harvest: 'Pink Floyd Records',
-  Parlophone: 'XL Recordings',
-  'Warner Bros. Records': 'Rhino Records',
+  'Top Dawg Entertainment': 'Top Dawg Entertainment',
+  'Aftermath Entertainment': 'Interscope Records',
   Columbia: 'Legacy',
-  Virgin: 'Parlophone',
-  'Island Records': 'Island Records',
-  'Apple Records': 'Apple Records',
-  'RCA Victor': 'Parlophone',
-  DGC: 'Geffen Records',
-  Tamla: 'Motown',
-  'Numero Uno': 'Sony Music',
-  'Go! Beat': 'Universal Music Group',
+  'Bad Boy Entertainment': 'Bad Boy Records',
+  Jive: 'Legacy',
+  'Loud Records': 'Legacy',
+  'LaFace Records': 'Legacy',
+  "Fondle 'Em": 'Metalface Records',
+  'Ruffhouse Records': 'Columbia',
+  Universal: 'Universal Music Italia',
+  Vibrarecords: 'Universal Music Italia',
+  'Def Jam Recordings': 'Island Records',
+  'Sony Music': 'Epic',
+  'Crime Squad': 'Universal Music Italia',
 }
 
 const COLOURS = ['Red Translucent', 'Clear', 'Blue Marbled', 'Yellow', 'White', 'Green', 'Orange', 'Purple Splatter']
@@ -147,7 +155,7 @@ function pressingsOf(r: Row, artist: DemoArtist): DemoPressing[] {
   const rnd = rng(mid)
   const code = title.replace(/[^A-Z]/gi, '').slice(0, 3).toUpperCase().padEnd(3, 'X')
   const media = kind === 'ep' ? ['12"', 'EP'] : ['LP', 'Album']
-  const double = /Wall|Unplugged|Bitches|Random|Pimp|Blackstar|Sgt/.test(title) && kind === 'album' ? 2 : 1
+  const double = /Butterfly|Life After|Aquemini|Stankonia|Doomsday|MM\.\.FOOD|Swimming|Donuts|Miseducation|Persona|Noi, Loro/.test(title) && kind === 'album' ? 2 : 1
   const out: DemoPressing[] = []
   const add = (p: Omit<DemoPressing, 'id' | 'qty'>) => out.push({ ...p, id: mid * 10 + out.length + 1, qty: double })
   const scale = [0, 400, 1500, 5000, 14000, 30000][pop]
@@ -228,11 +236,18 @@ export const getDemoMaster = (id: number) => masterById.get(id)
 const pressingById = new Map(MASTERS.flatMap((m) => m.pressings.map((p) => [p.id, { master: m, pressing: p }] as const)))
 export const getDemoPressing = (id: number) => pressingById.get(id)
 
-/* ---------- Generated covers ---------- */
+/* ---------- Covers ---------- */
+
+/** Bundled cover art, by master id. Only the demo build imports this module. */
+const ART = import.meta.glob<string>('./covers/*.jpg', { eager: true, query: '?url', import: 'default' })
+const artFor = (masterId: number) => ART[`./covers/${masterId}.jpg`]
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const svgUri = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 const coverCache = new Map<string, string>()
+
+/** The real sleeve of a sample title, or a generated one when the demo has none. */
+export const sleeveFor = (m: DemoMaster, artist: string) => artFor(m.id) ?? coverFor(m.title, artist)
 
 /** Square placeholder sleeve: two-tone colour from the title, big initials, artist name. */
 export function coverFor(title: string, artist: string, variant = '') {

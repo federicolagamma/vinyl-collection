@@ -6,12 +6,17 @@ import { db, getSetting, setSetting } from '../lib/db'
 import { seedDemo } from './seed'
 
 const SEEDED = 'demo.seeded'
+/** Bump when the sample catalogue changes, so returning visitors get the new one. */
+const SEED_VERSION = 2
 
 /** Fill the library with sample records the first time someone opens the demo. */
 export async function startDemo() {
-  if (await getSetting(SEEDED, false)) return
+  const seeded = await getSetting<boolean | number>(SEEDED, false)
+  if (seeded === SEED_VERSION) return
+  // An older sample library points at titles that no longer exist: start over.
+  if (seeded) await Promise.all([db.records, db.wishlist, db.artists, db.cache, db.tombstones].map((t) => t.clear()))
   await seedDemo()
-  await setSetting(SEEDED, true)
+  await setSetting(SEEDED, SEED_VERSION)
 }
 
 /** Wipe everything this browser holds for the demo and start again from the sample data. */

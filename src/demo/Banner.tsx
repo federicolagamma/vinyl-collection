@@ -1,7 +1,8 @@
 import { FlaskConical, RotateCcw, UserRound } from 'lucide-react'
 import { useState } from 'react'
 
-const reset = () => import('./boot').then((m) => m.resetDemo())
+// Inside __DEMO__ so the real build never pulls the sample data in through Settings.
+const reset = () => (__DEMO__ ? import('./boot').then((m) => m.resetDemo()) : Promise.resolve())
 
 /** Two taps, so a stray click never wipes what the visitor tried out. */
 export function ResetDemoButton({ className = '' }: { className?: string }) {
