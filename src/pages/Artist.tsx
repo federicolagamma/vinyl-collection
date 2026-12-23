@@ -104,9 +104,11 @@ export default function ArtistPage() {
               <Button variant="soft" onClick={refresh} disabled={refreshing} title="Check for new releases">
                 <RefreshCw size={16} className={refreshing ? 'animate-spin' : ''} /> Refresh
               </Button>
-              <a href={`https://www.discogs.com/artist/${id}`} target="_blank" rel="noreferrer" className="grid size-10 place-items-center rounded-full bg-white/8 text-mute ring-1 ring-white/8 hover:text-paper" aria-label="Open on Discogs">
-                <ExternalLink size={16} />
-              </a>
+              {!__DEMO__ && (
+                <a href={`https://www.discogs.com/artist/${id}`} target="_blank" rel="noreferrer" className="grid size-10 place-items-center rounded-full bg-white/8 text-mute ring-1 ring-white/8 hover:text-paper" aria-label="Open on Discogs">
+                  <ExternalLink size={16} />
+                </a>
+              )}
             </div>
           </div>
           {error && <p className="mt-4 text-sm text-hi">{error}</p>}

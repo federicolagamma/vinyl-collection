@@ -137,7 +137,8 @@ class VinylDB extends Dexie {
   tombstones!: Table<Tombstone, string>
 
   constructor() {
-    super('vinyl-collection')
+    // The demo keeps its own database, so it never mixes with a real collection on the same site.
+    super(__DEMO__ ? 'vinyl-collection-demo' : 'vinyl-collection')
     this.version(1).stores({
       records: 'id, masterId, artistId, addedAt',
       wishlist: 'id, masterId, artistId, priority, addedAt',

@@ -12,6 +12,7 @@ import { WishSheet } from './components/WishSheet'
 import { Settings } from './components/Settings'
 import { ToastProvider } from './components/ui'
 import { db } from './lib/db'
+import { DemoBanner } from './demo/Banner'
 import { UICtx, type AddRequest, type UI } from './lib/ui-state'
 import ArtistPage from './pages/Artist'
 import Collection from './pages/Collection'
@@ -21,11 +22,12 @@ import Wishlist from './pages/Wishlist'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    // BASE_URL is "/" normally and "/<repo>/" on GitHub Pages.
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <ToastProvider>
         <Routes>
-          {/* Public, read-only shared wishlist: no sign-in. */}
-          <Route path="/s/:id" element={<Shared />} />
+          {/* Public, read-only shared wishlist: no sign-in. Needs the cloud, so not in the demo. */}
+          {!__DEMO__ && <Route path="/s/:id" element={<Shared />} />}
           <Route path="*" element={<Gate />} />
         </Routes>
       </ToastProvider>
@@ -36,6 +38,7 @@ export default function App() {
 /** With the cloud configured, nothing is shown until the owner signs in. */
 function Gate() {
   const { session, loading } = useSession()
+  // The demo signs everyone in as "Demo User": there is no account to check.
   if (!cloudEnabled) return <Shell />
   if (loading) return <div className="grid min-h-dvh place-items-center"><Disc className="size-16" spinning /></div>
   return session ? <Shell /> : <Login />
@@ -50,7 +53,7 @@ function Shell() {
 
   const ui = useMemo<UI>(
     () => ({
-      openAdd: (r) => setAdd({ mode: r?.mode ?? (location.pathname.startsWith('/wishlist') ? 'wishlist' : 'collection'), masterId: r?.masterId, wishId: r?.wishId, dream: r?.dream }),
+      openAdd: (r) => setAdd({ mode: r?.mode ?? (location.pathname.slice(import.meta.env.BASE_URL.length - 1).startsWith('/wishlist') ? 'wishlist' : 'collection'), masterId: r?.masterId, wishId: r?.wishId, dream: r?.dream }),
       openRecord: setRecordId,
       openWish: setWishId,
       openSettings: () => setSettings(true),
@@ -91,6 +94,7 @@ function Shell() {
     <UICtx.Provider value={ui}>
       <TopBar onAdd={() => ui.openAdd()} onSettings={() => setSettings(true)} />
       <main className="sm:pt-16">
+        {__DEMO__ && <DemoBanner />}
         <Routes>
           <Route path="/" element={<Collection />} />
           <Route path="/wishlist" element={<Wishlist />} />

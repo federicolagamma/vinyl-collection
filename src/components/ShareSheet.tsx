@@ -82,7 +82,7 @@ export function ShareSheet({ open, onClose }: { open: boolean; onClose: () => vo
         </div>
 
         {!cloudEnabled ? (
-          <p className="text-sm text-mute">Sharing needs cloud sync (Supabase) turned on.</p>
+          <p className="text-sm text-mute">{__DEMO__ ? 'Public links aren’t available in the demo: it has no server to publish them to.' : 'Sharing needs cloud sync (Supabase) turned on.'}</p>
         ) : (
           <div className="space-y-5">
             {share && (

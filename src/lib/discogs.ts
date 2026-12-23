@@ -1,6 +1,6 @@
 import { db } from './db'
 
-const BASE = 'https://api.discogs.com'
+const BASE = __DEMO__ ? '' : 'https://api.discogs.com'
 const MIN = 60_000
 export const HOUR = 3_600_000
 export const DAY = 24 * HOUR
@@ -46,9 +46,17 @@ async function takeSlot(background: boolean) {
 const mem = new Map<string, { data: unknown; ts: number }>()
 const inflight = new Map<string, Promise<unknown>>()
 
-type Params = Record<string, string | number | undefined>
+export type Params = Record<string, string | number | undefined>
 
-export async function get<T>(path: string, params: Params = {}, opts: { ttl?: number; background?: boolean } = {}): Promise<T> {
+type Get = <T>(path: string, params?: Params, opts?: { ttl?: number; background?: boolean }) => Promise<T>
+
+/** Demo build: answers come from the sample catalogue in src/demo, never from the network. */
+const demoGet: Get = async (path, params = {}) => (await import('../demo/api')).demoGet(path, params)
+
+/** Every Discogs request goes through here. In the demo build the network code is left out entirely. */
+export const get: Get = __DEMO__ ? demoGet : liveGet
+
+async function liveGet<T>(path: string, params: Params = {}, opts: { ttl?: number; background?: boolean } = {}): Promise<T> {
   const qs = new URLSearchParams()
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') qs.set(k, String(v))
   const url = `${BASE}${path}${qs.size ? `?${qs}` : ''}`
@@ -343,7 +351,13 @@ async function soloVersions(masterId: number, background = false): Promise<Versi
   return { pagination: { page: 1, pages: 1, items: versions.length }, filters: { available: { country } }, versions }
 }
 
-export async function testToken(t: string) {
+export const testToken = __DEMO__
+  ? async (_t: string): Promise<{ username: string }> => {
+      throw new Error('Not available in the demo')
+    }
+  : liveTestToken
+
+async function liveTestToken(t: string) {
   const res = await fetch(`${BASE}/oauth/identity`, { headers: { Authorization: `Discogs token=${t.trim()}` } })
   if (!res.ok) throw new ApiError(res.status)
   return (await res.json()) as { username: string }

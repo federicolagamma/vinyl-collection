@@ -18,7 +18,9 @@ document.addEventListener(
 )
 
 async function boot() {
-  setToken(await getSetting('token', ''))
+  // Demo build: local fonts and sample data, loaded only there.
+  if (__DEMO__) await (await import('./demo/boot')).startDemo()
+  setToken(__DEMO__ ? '' : await getSetting('token', ''))
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />
@@ -34,7 +36,8 @@ async function boot() {
   }, 4000)
 
   // Installable app: works offline and opens from the home screen.
-  if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  // Not in the demo: it lives in a sub-folder of a shared domain and should never cache across visits.
+  if (!__DEMO__ && 'serviceWorker' in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register('/sw.js').catch(() => {})
   }
 }

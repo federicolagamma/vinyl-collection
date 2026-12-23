@@ -8,9 +8,10 @@ import { ensureArtist } from './store'
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 
-/** Cloud is on when the build has a Supabase project configured. */
-export const cloudEnabled = !!(url && key)
-export const supabase = cloudEnabled ? createClient(url!, key!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null
+/** Cloud is on when the build has a Supabase project configured (never in the demo). */
+export const cloudEnabled = !__DEMO__ && !!(url && key)
+/** Never created in the demo build, which has no backend. */
+export const supabase = !__DEMO__ && url && key ? createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null
 
 /* ---------- Session ---------- */
 

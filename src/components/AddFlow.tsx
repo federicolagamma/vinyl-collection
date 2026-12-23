@@ -153,7 +153,7 @@ function SearchStep({ mode, onPick, onArtist, onOpenSettings }: { mode: AddMode;
           />
           {state === 'loading' && <Spinner className="absolute top-1/2 right-4 size-5 -translate-y-1/2" />}
         </div>
-        {!hasToken() && (
+        {!__DEMO__ && !hasToken() && (
           <button onClick={onOpenSettings} className="mt-3 flex w-full items-center gap-2.5 rounded-xl bg-accent/8 px-3.5 py-2.5 text-left text-xs text-accent-2 ring-1 ring-accent/20 transition hover:bg-accent/12">
             <KeyRound size={15} className="shrink-0" />
             <span>Connect a free Discogs token to see all covers and search faster.</span>
@@ -199,6 +199,7 @@ function SearchStep({ mode, onPick, onArtist, onOpenSettings }: { mode: AddMode;
           <div className="flex flex-col items-center py-14 text-center text-mute">
             <Disc className="mb-5 size-24 opacity-80" spinning />
             <p className="max-w-xs text-sm">Search for an album, then pick the exact pressing you own — coloured or signed ones too.</p>
+            {__DEMO__ && <p className="mt-3 max-w-xs text-xs text-faint">Demo catalogue: try “Radiohead”, “Bowie”, “Kind of Blue” or “Björk”.</p>}
           </div>
         )}
         {dq.length >= 2 && state === 'idle' && results.length === 0 && <p className="py-12 text-center text-sm text-mute">No results for “{dq}”.</p>}
@@ -482,9 +483,11 @@ function VersionRow({ v, open, onToggle, onPick }: { v: Version; open: boolean; 
                 <Button onClick={choose} disabled={loading && !rel} className="flex-1">
                   <Check size={16} /> This one
                 </Button>
-                <a href={`https://www.discogs.com/release/${v.id}`} target="_blank" rel="noreferrer" className="grid size-10 place-items-center rounded-full bg-white/6 text-mute hover:text-paper" aria-label="Open on Discogs">
-                  <ExternalLink size={16} />
-                </a>
+                {!__DEMO__ && (
+                  <a href={`https://www.discogs.com/release/${v.id}`} target="_blank" rel="noreferrer" className="grid size-10 place-items-center rounded-full bg-white/6 text-mute hover:text-paper" aria-label="Open on Discogs">
+                    <ExternalLink size={16} />
+                  </a>
+                )}
               </div>
             </div>
           </motion.div>

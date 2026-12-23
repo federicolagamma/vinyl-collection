@@ -8,6 +8,8 @@ import { Cloud, CloudOff, LogOut, RefreshCw } from 'lucide-react'
 import { LOCALE } from '../lib/format'
 import { Button, Sheet, Spinner } from './ui'
 import { useToast } from '../lib/toast'
+import { ResetDemoButton } from '../demo/Banner'
+import { FlaskConical } from 'lucide-react'
 
 export function Settings({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [token, setTok] = useState('')
@@ -59,6 +61,10 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
       <div className="overflow-x-hidden overflow-y-auto overscroll-contain px-6 pt-8 pb-8 sm:px-8">
         <h2 className="font-serif text-4xl">Settings</h2>
 
+        {__DEMO__ ? (
+          <DemoSection />
+        ) : (
+          <>
         <section className="mt-7">
           <h3 className="flex items-center gap-2 font-medium">
             <KeyRound size={17} className="text-accent-2" /> Discogs connection
@@ -90,6 +96,8 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         </section>
 
         <CloudSection />
+          </>
+        )}
 
         <section className="mt-9">
           <h3 className="font-medium">File backup</h3>
@@ -121,6 +129,22 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         </section>
       </div>
     </Sheet>
+  )
+}
+
+/** Demo build: no token, no cloud, just where the data lives and how to start over. */
+function DemoSection() {
+  return (
+    <section className="mt-7">
+      <h3 className="flex items-center gap-2 font-medium">
+        <FlaskConical size={17} className="text-accent-2" /> Demo mode
+      </h3>
+      <p className="mt-2 text-sm leading-relaxed text-mute">
+        Signed in as <span className="text-paper">Demo User</span>. Search, pressings, prices and rarity come from a small built-in sample catalogue, so the demo never contacts any outside service and needs no API token.
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-mute">Everything you add or change is stored only in this browser. Reset to start again from the sample collection.</p>
+      <ResetDemoButton className="mt-4 !px-4 !py-2 !text-sm" />
+    </section>
   )
 }
 

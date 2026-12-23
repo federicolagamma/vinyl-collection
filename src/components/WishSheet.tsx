@@ -51,7 +51,8 @@ export function WishSheet({ id, onClose }: { id: string | null; onClose: () => v
   const v = w?.variant
   const color = vinylColor(v?.colorText)
   const tracks = release?.tracklist?.length ? release.tracklist : master?.tracklist
-  const marketUrl = w && (v ? `https://www.discogs.com/sell/release/${v.releaseId}?currency=EUR` : w.masterId < 0 ? `https://www.discogs.com/sell/release/${-w.masterId}?currency=EUR` : `https://www.discogs.com/sell/list?master_id=${w.masterId}&format=Vinyl&currency=EUR`)
+  // The demo's sample records don't exist on Discogs: no link there.
+  const marketUrl = !__DEMO__ && w && (v ? `https://www.discogs.com/sell/release/${v.releaseId}?currency=EUR` : w.masterId < 0 ? `https://www.discogs.com/sell/release/${-w.masterId}?currency=EUR` : `https://www.discogs.com/sell/list?master_id=${w.masterId}&format=Vinyl&currency=EUR`)
 
   const remove = async () => {
     if (!w) return

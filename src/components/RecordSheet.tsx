@@ -160,7 +160,7 @@ export function RecordSheet({ id, onClose }: { id: string | null; onClose: () =>
                     <Repeat2 size={16} /> Change pressing
                   </Button>
                 )}
-                {v && (
+                {!__DEMO__ && v && (
                   <a href={`https://www.discogs.com/release/${v.releaseId}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm text-mute hover:bg-white/6 hover:text-paper">
                     <ExternalLink size={16} /> Discogs
                   </a>
