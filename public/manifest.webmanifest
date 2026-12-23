@@ -1,0 +1,21 @@
+{
+  "name": "Vinyl Collection",
+  "short_name": "Vinyls",
+  "description": "Your vinyl collection and wishlist",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0a09",
+  "theme_color": "#0b0a09",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Add record", "url": "/?add=1", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Wishlist", "url": "/wishlist", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
