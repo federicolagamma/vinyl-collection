@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite'
 /*
  * Demo build (VITE_DEMO=true): a static copy for GitHub Pages with sample data,
  * no account, no Supabase and no Discogs calls. BASE_PATH is the folder the
- * site is served from, e.g. /Vinyl-Collection/.
+ * site is served from, e.g. /vinyl-collection/.
  */
 const demo = process.env.VITE_DEMO === 'true'
 const base = demo ? process.env.BASE_PATH || '/' : '/'

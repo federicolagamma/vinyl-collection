@@ -4,7 +4,7 @@
 
 I collect vinyl and built this app for my own use: I wanted one place to track the exact pressings I own, see at a glance what is missing from each artist's discography, and keep a wishlist with prices from different shops.
 
-**🔗 Live demo: [federicolagamma.github.io/Vinyl-Collection](https://federicolagamma.github.io/Vinyl-Collection/)**
+**🔗 Live demo: [federicolagamma.github.io/vinyl-collection](https://federicolagamma.github.io/vinyl-collection/)**
 The demo uses sample data and needs no account. Anything you change is saved only in your browser and never sent anywhere.
 
 | Collection | Artist | Wishlist |
@@ -72,7 +72,7 @@ npm run check:demo   # check the build for external calls and keys
 npm run preview
 ```
 
-Set `BASE_PATH` (e.g. `/Vinyl-Collection/`) when the demo is served from a subfolder. `.github/workflows/demo.yml` does this and publishes the demo to GitHub Pages on every push to `main`.
+Set `BASE_PATH` (e.g. `/vinyl-collection/`) when the demo is served from a subfolder. `.github/workflows/demo.yml` does this and publishes the demo to GitHub Pages on every push to `main`.
 
 ### Cloud sync (optional)
 
