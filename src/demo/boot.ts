@@ -7,7 +7,7 @@ import { seedDemo } from './seed'
 
 const SEEDED = 'demo.seeded'
 /** Bump when the sample catalogue changes, so returning visitors get the new one. */
-const SEED_VERSION = 2
+const SEED_VERSION = 3
 
 /** Fill the library with sample records the first time someone opens the demo. */
 export async function startDemo() {

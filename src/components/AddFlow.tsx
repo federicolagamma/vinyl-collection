@@ -199,7 +199,7 @@ function SearchStep({ mode, onPick, onArtist, onOpenSettings }: { mode: AddMode;
           <div className="flex flex-col items-center py-14 text-center text-mute">
             <Disc className="mb-5 size-24 opacity-80" spinning />
             <p className="max-w-xs text-sm">Search for an album, then pick the exact pressing you own — coloured or signed ones too.</p>
-            {__DEMO__ && <p className="mt-3 max-w-xs text-xs text-faint">Demo catalogue: try “Kendrick”, “Marracash”, “Illmatic” or “Salmo”.</p>}
+            {__DEMO__ && <p className="mt-3 max-w-xs text-xs text-faint">Demo catalogue: try “Drake”, “Sfera”, “Culture” or “Lazza”.</p>}
           </div>
         )}
         {dq.length >= 2 && state === 'idle' && results.length === 0 && <p className="py-12 text-center text-sm text-mute">No results for “{dq}”.</p>}
